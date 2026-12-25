@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the advanced medical facilities and patient-centered healthcare environment envisioned by The New Era Hospital.">
+    <title>Medical Facilities | The New Era Hospital</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/app.js" defer></script>
+    <style>
+        .facilities-page .page-hero {
+            height: auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .facilities-page .page-hero .hero-image {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 35px;
+            margin-top: 35px;
+        }
+
+        .facility-card {
+            background: #ffffff;
+            border: 1px solid #e0e4e9;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(8, 27, 51, 0.07);
+        }
+
+        .facility-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: contain;
+            background: #f5f6f8;
+            border-bottom: 3px solid #D4AF70;
+            cursor: zoom-in;
+        }
+
+        .facility-card-content {
+            padding: 30px;
+        }
+
+        .facility-card-content i {
+            font-size: 30px;
+            color: #B28B48;
+            margin-bottom: 15px;
+        }
+
+        .facility-card-content h3 {
+            color: #081B33;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .facility-card-content p {
+            line-height: 1.8;
+        }
+
+        .facility-support-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .facility-support-card {
+            padding: 30px 25px;
+            background: #ffffff;
+            border: 1px solid #e0e4e9;
+            border-top: 3px solid #D4AF70;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(8, 27, 51, 0.06);
+            transition: transform 0.3s;
+        }
+
+        .facility-support-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .facility-support-card i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            background: #081B33;
+            color: #D4AF70;
+            border-radius: 50%;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .facility-support-card h3 {
+            color: #081B33;
+            margin-bottom: 12px;
+        }
+
+        .facility-support-card p {
+            line-height: 1.8;
+        }
+
+        .facility-commitment {
+            max-width: 1100px;
+            margin: 35px auto 0;
+            padding: 35px;
+            background: #081B33;
+            color: #ffffff;
+            border: 2px solid #D4AF70;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .facility-commitment i {
+            color: #D4AF70;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .facility-commitment h3 {
+            color: #D4AF70;
+            margin-bottom: 15px;
+        }
+
+        .facility-commitment p {
+            color: #ffffff;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .facility-support-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .facility-grid,
+            .facility-support-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .facility-card-content,
+            .facility-support-card,
+            .facility-commitment {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><i class="fa-solid fa-clock"></i> Emergency Care — 24 Hours a Day</span>
+            <span><i class="fa-solid fa-phone"></i> Life-Threatening Emergency: 911</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo">
+                <div class="brand-text">
+                    <span class="brand-name">The New Era Hospital</span>
+                    <span class="brand-tagline">A New Vision of Healthcare</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="doctors.html">Our Doctors</a></li>
+                <li><a href="patient-visitor-guide.html">Patient & Visitor Guide</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+                <li><a href="medical-facilities.html" class="active" aria-current="page">Medical Facilities</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="facilities-page">
+        <section class="hero page-hero">
+            <img src="images/medical-facilities-banner.png" alt="Modern medical facilities and hospital corridors at The New Era Hospital" class="hero-image" fetchpriority="high">
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">Innovation in Service of Life</span>
+                <h1>Our Medical Facilities</h1>
+                <p>Thoughtfully designed healthcare environments where medical technology, professional expertise and patient comfort come together.</p>
+            </div>
+
+            <div class="facility-grid">
+                <article class="facility-card">
+                    <img src="images/operating-room.png" alt="Modern hospital operating room with surgical equipment and overhead surgical lighting" class="lightbox-image" data-caption="Advanced Operating Room — Precision, Preparation and Patient Safety." loading="lazy">
+                    <div class="facility-card-content">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <h3>Advanced Operating Rooms</h3>
+                        <p>Our surgical facility concept emphasizes carefully organized operating environments, modern medical equipment, infection prevention and coordinated surgical teamwork.</p>
+                        <p>Every detail reflects the importance of precision, preparation and patient safety.</p>
+                    </div>
+                </article>
+
+                <article class="facility-card">
+                    <img src="images/ct-scan-room.png" alt="Modern CT scanner inside a dedicated hospital diagnostic imaging room" class="lightbox-image" data-caption="CT Scan Facility — Advanced Diagnostic Imaging." loading="lazy">
+                    <div class="facility-card-content">
+                        <i class="fa-solid fa-laptop-medical"></i>
+                        <h3>CT Scan & Diagnostic Imaging</h3>
+                        <p>Computed tomography provides detailed internal images that can assist medical professionals in investigating injuries, illnesses and other medical conditions.</p>
+                        <p>Our imaging facility concept combines diagnostic technology with a comfortable patient environment.</p>
+                    </div>
+                </article>
+
+                <article class="facility-card">
+                    <img src="images/x-ray-room.png" alt="Hospital X-ray examination room with diagnostic radiology equipment" class="lightbox-image" data-caption="Radiology and X-Ray — Supporting Accurate Medical Assessment." loading="lazy">
+                    <div class="facility-card-content">
+                        <i class="fa-solid fa-x-ray"></i>
+                        <h3>Radiology & X-Ray Facilities</h3>
+                        <p>Diagnostic radiology supports medical assessment by providing images of bones, tissues and internal structures.</p>
+                        <p>Our vision emphasizes responsible imaging practices, patient privacy and collaboration between radiology professionals and treating physicians.</p>
+                    </div>
+                </article>
+
+                <article class="facility-card">
+                    <img src="images/hospital-rehabilitation-area.png" alt="Hospital rehabilitation gym equipped for physiotherapy and physical recovery" class="lightbox-image" data-caption="Rehabilitation and Physiotherapy — Supporting Recovery and Independence." loading="lazy">
+                    <div class="facility-card-content">
+                        <i class="fa-solid fa-person-walking"></i>
+                        <h3>Rehabilitation & Physiotherapy</h3>
+                        <p>Recovery extends beyond medical treatment. Our rehabilitation concept provides a dedicated environment for therapeutic exercise, mobility training and physical recovery.</p>
+                        <p>The objective is to support patients in rebuilding strength, confidence and independence according to their individual needs.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section family-section">
+            <div class="section-heading">
+                <span class="eyebrow">A Comprehensive Healthcare Environment</span>
+                <h2>Additional Medical & Support Facilities</h2>
+                <p>Our six-floor hospital concept brings together specialized medical services and thoughtfully designed patient support environments.</p>
+            </div>
+
+            <div class="facility-support-grid">
+                <article class="facility-support-card">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <h3>Intensive Care Facilities</h3>
+                    <p>Dedicated environments for specialized monitoring and coordinated care of critically ill patients.</p>
+                </article>
+
+                <article class="facility-support-card">
+                    <i class="fa-solid fa-flask-vial"></i>
+                    <h3>Medical Laboratory</h3>
+                    <p>Diagnostic testing and laboratory analysis supporting medical investigations and treatment decisions.</p>
+                </article>
+
+                <article class="facility-support-card">
+                    <i class="fa-solid fa-hand-holding-medical"></i>
+                    <h3>Dialysis Facilities</h3>
+                    <p>Specialized treatment environments designed around the needs of patients requiring renal care.</p>
+                </article>
+
+                <article class="facility-support-card">
+                    <i class="fa-solid fa-baby"></i>
+                    <h3>Maternity & Newborn Facilities</h3>
+                    <p>Dedicated environments supporting childbirth, maternal recovery and compassionate newborn care.</p>
+                </article>
+
+                <article class="facility-support-card">
+                    <i class="fa-solid fa-child-reaching"></i>
+                    <h3>Pediatric Facilities</h3>
+                    <p>Our sixth-floor pediatric concept provides welcoming inpatient accommodation and therapeutic spaces for children.</p>
+                </article>
+
+                <article class="facility-support-card">
+                    <i class="fa-solid fa-bed-pulse"></i>
+                    <h3>Patient Accommodation</h3>
+                    <p>Private rooms, semi-private rooms and general wards designed around comfort, dignity and patient privacy.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">Designed with Responsibility</span>
+                <h2>Patient Safety & Facility Standards</h2>
+                <p>Medical environments must support not only effective treatment but also the safety, dignity and well-being of everyone who enters them.</p>
+            </div>
+
+            <div class="facility-support-grid">
+                <article class="facility-support-card">
+                    <i class="fa-solid fa-pump-medical"></i>
+                    <h3>Infection Prevention</h3>
+                    <p>Thoughtful facility design supporting hygiene, environmental cleaning and responsible infection prevention practices.</p>
+                </article>
+
+                <article class="facility-support-card">
+                    <i class="fa-solid fa-wheelchair"></i>
+                    <h3>Accessibility</h3>
+                    <p>Accessible entrances, corridors, elevators and patient facilities supporting individuals with diverse mobility needs.</p>
+                </article>
+
+                <article class="facility-support-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Privacy & Security</h3>
+                    <p>Respect for patient confidentiality, professional identification and appropriate access to restricted medical environments.</p>
+                </article>
+            </div>
+
+            <div class="facility-commitment">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <h3>Technology with a Human Purpose</h3>
+                <p>Advanced medical equipment is only one part of exceptional healthcare. Our vision recognizes that technology must work alongside professional knowledge, ethical responsibility, compassion and respect for human life.</p>
+            </div>
+        </section>
+
+        <section class="mission-banner">
+            <span class="eyebrow">Beyond Medical Technology</span>
+            <h2>Designed for Treatment. Created for Healing.</h2>
+            <p>Every facility represents our commitment to a healthcare environment that respects the needs of patients, families and medical professionals.</p>
+            <div class="hero-buttons">
+                <a href="gallery.html" class="btn btn-gold">Explore Our Gallery</a>
+                <a href="patient-visitor-guide.html" class="btn btn-outline">Patient & Visitor Guide</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo" loading="lazy">
+                <h3>The New Era Hospital</h3>
+                <p>A New Vision of Healthcare</p>
+                <p>Compassion, dignity, innovation and excellence.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="departments.html">Departments</a>
+                <a href="doctors.html">Our Doctors</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Patient Resources</h3>
+                <a href="patient-visitor-guide.html">Patient & Visitor Guide</a>
+                <a href="contact.html">Appointments</a>
+                <a href="medical-facilities.html">Medical Facilities</a>
+                <a href="emergency.html">Emergency Services</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+                <p><i class="fa-solid fa-location-dot"></i> Canada</p>
+                <p><i class="fa-solid fa-phone"></i> Emergency: 911</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 The New Era Hospital. All rights reserved.</p>
+            <p>Fictional healthcare concept created for a web development portfolio. Not an operating medical facility.</p>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+        <img id="lightboxImage" src="" alt="">
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the specialized medical departments and healthcare services envisioned by The New Era Hospital.">
+    <title>Departments | The New Era Hospital</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/app.js" defer></script>
+    <style>
+        .departments-page .page-hero {
+            height: auto;
+            min-height: 0;
+        }
+
+        .departments-page .page-hero .hero-image {
+            position: relative;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .department-card {
+            padding: 30px 25px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--gold);
+            border-radius: 6px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .department-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .department-card i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            background: var(--navy);
+            color: var(--gold);
+            border-radius: 50%;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .department-card h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .department-card p {
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+
+        .department-group {
+            margin-bottom: 55px;
+        }
+
+        .department-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .department-group h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .department-group h2::after {
+            content: '';
+            display: block;
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px auto 0;
+        }
+
+        @media (max-width: 900px) {
+            .department-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .department-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .department-group h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><i class="fa-solid fa-clock"></i> Emergency Care — 24 Hours a Day</span>
+            <span><i class="fa-solid fa-phone"></i> Life-Threatening Emergency: 911</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo">
+                <div class="brand-text">
+                    <span class="brand-name">The New Era Hospital</span>
+                    <span class="brand-tagline">A New Vision of Healthcare</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="departments.html" class="active" aria-current="page">Departments</a></li>
+                <li><a href="doctors.html">Our Doctors</a></li>
+                <li><a href="patient-visitor-guide.html">Patient & Visitor Guide</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+                <li><a href="medical-facilities.html">Medical Facilities</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="departments-page">
+        <section class="hero page-hero">
+            <img src="images/departments-banner.png" alt="Medical departments at The New Era Hospital" class="hero-image" fetchpriority="high">
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">Specialized Care. Shared Commitment.</span>
+                <h1>Our Medical Departments</h1>
+                <p>Our hospital vision brings specialized medical expertise, advanced technology and compassionate care together to support patients at every stage of life.</p>
+            </div>
+
+            <div class="department-group">
+                <h2>Specialized Medical Care</h2>
+
+                <div class="department-grid">
+                    <article class="department-card">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <h3>Cardiology</h3>
+                        <p>Assessment, treatment and ongoing management of heart and cardiovascular conditions.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-brain"></i>
+                        <h3>Neurology</h3>
+                        <p>Specialized care for conditions affecting the brain, spinal cord and nervous system.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-ribbon"></i>
+                        <h3>Oncology & Chemotherapy</h3>
+                        <p>Compassionate cancer care, treatment planning and supportive services throughout the patient journey.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-droplet"></i>
+                        <h3>Diabetes Care Center</h3>
+                        <p>Diabetes education, blood glucose management and individualized support for long-term well-being.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-eye"></i>
+                        <h3>Ophthalmology</h3>
+                        <p>Specialized assessment and treatment of eye conditions and visual health concerns.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-foot"></i>
+                        <h3>Podiatry</h3>
+                        <p>Professional foot care, mobility support and management of foot-related medical conditions.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="department-group">
+                <h2>Women, Children & Family Care</h2>
+
+                <div class="department-grid">
+                    <article class="department-card">
+                        <i class="fa-solid fa-person-pregnant"></i>
+                        <h3>Maternity Care</h3>
+                        <p>Compassionate support throughout pregnancy, childbirth and postpartum recovery.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-baby"></i>
+                        <h3>Newborn & Neonatal Care</h3>
+                        <p>Dedicated medical attention and nurturing care for newborn infants.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-child-reaching"></i>
+                        <h3>Pediatrics</h3>
+                        <p>Specialized healthcare supporting the physical and emotional needs of infants, children and adolescents.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-venus"></i>
+                        <h3>Gynecology</h3>
+                        <p>Comprehensive reproductive healthcare and specialized medical support for women.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-house-medical"></i>
+                        <h3>Family Medicine</h3>
+                        <p>Comprehensive primary healthcare, preventive services and ongoing patient support.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-apple-whole"></i>
+                        <h3>Nutrition & Dietetics</h3>
+                        <p>Individualized nutritional guidance supporting treatment, recovery and healthy living.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="department-group">
+                <h2>Surgical & Diagnostic Services</h2>
+
+                <div class="department-grid">
+                    <article class="department-card">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <h3>Surgical Services</h3>
+                        <p>Specialized surgical care supported by modern operating facilities and coordinated recovery services.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-x-ray"></i>
+                        <h3>Radiology & X-Ray</h3>
+                        <p>Diagnostic imaging supporting medical assessment and treatment planning.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-laptop-medical"></i>
+                        <h3>CT Scan & Medical Imaging</h3>
+                        <p>Advanced imaging technology supporting detailed medical investigations.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-wave-square"></i>
+                        <h3>Ultrasound & Sonography</h3>
+                        <p>Diagnostic ultrasound services supporting medical examinations and pregnancy monitoring.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-flask-vial"></i>
+                        <h3>Medical Laboratory</h3>
+                        <p>Laboratory testing and diagnostic analysis supporting informed medical decisions.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-hand-holding-medical"></i>
+                        <h3>Dialysis & Renal Care</h3>
+                        <p>Specialized support for patients living with kidney disease and requiring dialysis treatment.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="department-group">
+                <h2>Emergency, Recovery & Patient Support</h2>
+
+                <div class="department-grid">
+                    <article class="department-card">
+                        <i class="fa-solid fa-truck-medical"></i>
+                        <h3>Emergency & Trauma</h3>
+                        <p>Urgent assessment and coordinated medical care for emergencies and serious injuries.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                        <h3>Intensive Care</h3>
+                        <p>Specialized monitoring and medical support for critically ill patients.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-person-walking"></i>
+                        <h3>Rehabilitation & Physiotherapy</h3>
+                        <p>Supporting mobility, strength, physical recovery and independence following illness or injury.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-bed-pulse"></i>
+                        <h3>Inpatient Care</h3>
+                        <p>Coordinated medical and nursing care within private, semi-private and general patient accommodation.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <h3>Specialist Clinics</h3>
+                        <p>Consultations and coordinated follow-up care across specialized medical disciplines.</p>
+                    </article>
+
+                    <article class="department-card">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <h3>Bereavement & Mortuary Services</h3>
+                        <p>Respectful and dignified support for deceased patients and their loved ones during times of loss.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="mission-banner">
+            <span class="eyebrow">United in Excellence</span>
+            <h2>Different Specialties. One Commitment.</h2>
+            <p>Every department shares our vision of compassionate healthcare, professional accountability and human dignity.</p>
+            <div class="hero-buttons">
+                <a href="doctors.html" class="btn btn-gold">Meet Our Doctors</a>
+                <a href="medical-facilities.html" class="btn btn-outline">Explore Our Facilities</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo" loading="lazy">
+                <h3>The New Era Hospital</h3>
+                <p>A New Vision of Healthcare</p>
+                <p>Compassion, dignity, innovation and excellence.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="departments.html">Departments</a>
+                <a href="doctors.html">Our Doctors</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Patient Resources</h3>
+                <a href="patient-visitor-guide.html">Patient & Visitor Guide</a>
+                <a href="contact.html">Appointments</a>
+                <a href="medical-facilities.html">Medical Facilities</a>
+                <a href="emergency.html">Emergency Services</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+                <p><i class="fa-solid fa-location-dot"></i> Canada</p>
+                <p><i class="fa-solid fa-phone"></i> Emergency: 911</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 The New Era Hospital. All rights reserved.</p>
+            <p>Fictional healthcare concept created for a web development portfolio. Not an operating medical facility.</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+</body>
+</html>

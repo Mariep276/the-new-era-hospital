@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the architecture, medical facilities, patient environments and healthcare community of The New Era Hospital.">
+    <title>Gallery | The New Era Hospital</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/app.js" defer></script>
+    <style>
+        .gallery-page .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-page .medical-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .gallery-page .gallery-grid .feature-card > img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+        }
+
+        .gallery-page .page-hero {
+            height: auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .gallery-page .page-hero .hero-image {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        @media (max-width: 900px) {
+            .gallery-page .medical-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery-page .gallery-grid,
+            .gallery-page .medical-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><i class="fa-solid fa-clock"></i> Emergency Care — 24 Hours a Day</span>
+            <span><i class="fa-solid fa-phone"></i> Life-Threatening Emergency: 911</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo">
+                <div class="brand-text">
+                    <span class="brand-name">The New Era Hospital</span>
+                    <span class="brand-tagline">A New Vision of Healthcare</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="doctors.html">Our Doctors</a></li>
+                <li><a href="patient-visitor-guide.html">Patient & Visitor Guide</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+                <li><a href="medical-facilities.html">Medical Facilities</a></li>
+                <li><a href="gallery.html" class="active" aria-current="page">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="gallery-page">
+        <section class="hero page-hero">
+            <img src="images/gallery-banner.png" alt="Bright hospital lounge with comfortable seating and panoramic windows" class="hero-image" fetchpriority="high">
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">Discover Our Hospital</span>
+                <h1>Our Gallery</h1>
+                <p>A visual journey through our vision of compassionate, innovative and family-centered healthcare.</p>
+                <p><i class="fa-solid fa-magnifying-glass-plus"></i> Select any photograph to enlarge it.</p>
+            </div>
+
+            <div class="section-heading">
+                <h2>Architecture & Hospital Facilities</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <article class="feature-card">
+                    <img src="images/gallery-image1.png" alt="The New Era Hospital campus" class="lightbox-image" data-caption="The New Era Hospital — A modern healthcare campus designed around humanity." loading="lazy">
+                    <div class="card-content">
+                        <h3>Our Hospital Campus</h3>
+                        <p>A welcoming architectural vision for modern healthcare.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/hospital-reception.png" alt="Hospital reception area" class="lightbox-image" data-caption="Our reception area — welcoming patients and visitors with dignity and comfort." loading="lazy">
+                    <div class="card-content">
+                        <h3>Hospital Reception</h3>
+                        <p>Comfortable surroundings from the moment you arrive.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/hospital-directory.png" alt="Hospital departmental directory" class="lightbox-image" data-caption="Hospital directory and departmental wayfinding." loading="lazy">
+                    <div class="card-content">
+                        <h3>Hospital Directory</h3>
+                        <p>Clear departmental identification and convenient navigation.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/doctors-pavilion.png" alt="The Doctors' Pavilion" class="lightbox-image" data-caption="The Doctors' Pavilion — a dedicated environment for visiting medical professionals." loading="lazy">
+                    <div class="card-content">
+                        <h3>The Doctors' Pavilion</h3>
+                        <p>Supporting visiting specialists and international medical collaboration.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section family-section">
+            <div class="section-heading">
+                <span class="eyebrow">Comfort, Privacy and Dignity</span>
+                <h2>Patient Accommodation & Family Wellness</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <article class="feature-card">
+                    <img src="images/private-room.png" alt="Private hospital patient room" class="lightbox-image" data-caption="Private patient room designed for comfort, dignity and recovery." loading="lazy">
+                    <div class="card-content">
+                        <h3>Private Room</h3>
+                        <p>A peaceful environment supporting individual patient recovery.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/semi-private-room.png" alt="Semi-private hospital patient room" class="lightbox-image" data-caption="Semi-private patient accommodation with thoughtful privacy arrangements." loading="lazy">
+                    <div class="card-content">
+                        <h3>Semi-Private Room</h3>
+                        <p>Shared accommodation with individual comfort and privacy.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/general-ward.png" alt="General hospital ward" class="lightbox-image" data-caption="General inpatient ward with individual patient spaces." loading="lazy">
+                    <div class="card-content">
+                        <h3>General Ward</h3>
+                        <p>Patient accommodation designed around dignity and care.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/hospital-rehabilitation-area.png" alt="Healthcare professionals assisting patients with mobility and rehabilitation exercises" class="lightbox-image" data-caption="Patient Rehabilitation & Physiotherapy Center — supporting mobility, independence and physical recovery." loading="lazy">
+                    <div class="card-content">
+                        <h3>Patient Rehabilitation & Physiotherapy Center</h3>
+                        <p>A dedicated environment supporting physical rehabilitation, mobility, strength and independence following illness, injury or surgery.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/family-shower-area.png" alt="Family shower and wellness area" class="lightbox-image" data-caption="Hospital-wide Family Shower & Wellness Area for loved ones accompanying patients." loading="lazy">
+                    <div class="card-content">
+                        <h3>Family Shower & Wellness Area</h3>
+                        <p>Practical support for families during extended hospital stays.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/hospital-cafeteria.png" alt="Hospital cafeteria and dining area" class="lightbox-image" data-caption="A welcoming cafeteria for hospital employees, families and visitors." loading="lazy">
+                    <div class="card-content">
+                        <h3>Hospital Cafeteria</h3>
+                        <p>A comfortable space for meals, refreshments and moments of rest.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section family-section">
+            <div class="section-heading">
+                <span class="eyebrow">Supporting Our Youngest Patients</span>
+                <h2>Maternity & Pediatric Care</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <article class="feature-card">
+                    <img src="images/maternity-ward.png" alt="Maternity patient care ward" class="lightbox-image" data-caption="Maternity care — compassionate support for mothers and growing families." loading="lazy">
+                    <div class="card-content">
+                        <h3>Maternity Ward</h3>
+                        <p>A nurturing environment for mothers and their families.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/maternity-community-room.png" alt="Maternity community room" class="lightbox-image" data-caption="Maternity community room designed for connection, comfort and support." loading="lazy">
+                    <div class="card-content">
+                        <h3>Maternity Community Room</h3>
+                        <p>A welcoming shared environment for maternity patients.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/hospital-nursery.png" alt="Newborn nursery with nurses wearing yellow and navy-blue uniforms" class="lightbox-image" data-caption="Newborn nursery — dedicated nurses wearing our signature yellow and navy-blue uniforms." loading="lazy">
+                    <div class="card-content">
+                        <h3>Newborn Nursery</h3>
+                        <p>Compassionate care for our smallest patients.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/pediatric-private-room.png" alt="Private pediatric hospital room with colorful decorations and toys" class="lightbox-image" data-caption="Private pediatric room — a comforting environment designed around the needs of young patients." loading="lazy">
+                    <div class="card-content">
+                        <h3>Private Pediatric Room</h3>
+                        <p>A cheerful and reassuring environment offering young patients privacy, comfort and space for family support.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/sick-kid-community-room.png" alt="Pediatric inpatient ward" class="lightbox-image" data-caption="Pediatric inpatient ward supporting children during hospitalization." loading="lazy">
+                    <div class="card-content">
+                        <h3>Pediatric Inpatient Ward</h3>
+                        <p>A supportive healthcare environment for children receiving medical treatment.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/children-activity-center.png" alt="Children's healing and activity center" class="lightbox-image" data-caption="Children's Healing & Activity Center — encouraging creativity, connection and emotional well-being." loading="lazy">
+                    <div class="card-content">
+                        <h3>Children's Healing & Activity Center</h3>
+                        <p>A space for creativity, play and meaningful moments during recovery.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section family-section">
+            <div class="section-heading">
+                <span class="eyebrow">Technology Supporting Healthcare</span>
+                <h2>Advanced Medical Facilities</h2>
+            </div>
+
+            <div class="gallery-grid medical-grid">
+                <article class="feature-card">
+                    <img src="images/operating-room.png" alt="Modern hospital operating room" class="lightbox-image" data-caption="Operating room — a modern environment for surgical care." loading="lazy">
+                    <div class="card-content">
+                        <h3>Operating Room</h3>
+                        <p>Specialized facilities supporting surgical precision and patient safety.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/ct-scan-room.png" alt="Hospital CT scanning room" class="lightbox-image" data-caption="CT scanning facility supporting advanced diagnostic imaging." loading="lazy">
+                    <div class="card-content">
+                        <h3>CT Scan Room</h3>
+                        <p>Medical imaging technology supporting diagnosis and treatment planning.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/x-ray-room.png" alt="Hospital X-ray examination room" class="lightbox-image" data-caption="X-ray examination room within our diagnostic imaging facilities." loading="lazy">
+                    <div class="card-content">
+                        <h3>X-Ray Room</h3>
+                        <p>Dedicated radiology facilities supporting patient assessment.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section family-section">
+            <div class="section-heading">
+                <span class="eyebrow">United by Compassion</span>
+                <h2>Our People & Support Services</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <article class="feature-card">
+                    <img src="images/hospital-staff.png" alt="Multicultural hospital medical team" class="lightbox-image" data-caption="Different backgrounds. One purpose. A shared commitment to compassionate healthcare." loading="lazy">
+                    <div class="card-content">
+                        <h3>Our Healthcare Professionals</h3>
+                        <p>Celebrating diversity, collaboration and professional dedication.</p>
+                    </div>
+                </article>
+
+                <article class="feature-card">
+                    <img src="images/patient-care-services.png" alt="Hospital food service, patient support and housekeeping employees" class="lightbox-image" data-caption="Every Role Matters, Every Person Deserves Respect." loading="lazy">
+                    <div class="card-content">
+                        <h3>Our Essential Support Teams</h3>
+                        <p>Recognizing the valuable contributions of every hospital employee.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo" loading="lazy">
+                <h3>The New Era Hospital</h3>
+                <p>A New Vision of Healthcare</p>
+                <p>Compassion, dignity, innovation and excellence.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="departments.html">Departments</a>
+                <a href="doctors.html">Our Doctors</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+            <div class="footer-column">
+                <h3>Patient Resources</h3>
+                <a href="patient-visitor-guide.html">Patient & Visitor Guide</a>
+                <a href="contact.html">Appointments</a>
+                <a href="medical-facilities.html">Medical Facilities</a>
+                <a href="emergency.html">Emergency Services</a>
+            </div>
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+                <p><i class="fa-solid fa-location-dot"></i> Canada</p>
+                <p><i class="fa-solid fa-phone"></i> Emergency: 911</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 The New Era Hospital. All rights reserved.</p>
+            <p>Fictional healthcare concept created for a web development portfolio. Not an operating medical facility.</p>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+        <img id="lightboxImage" src="" alt="">
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+</body>
+</html>

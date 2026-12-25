@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover patient and visitor information, family support and The Sanctuary of Hope at The New Era Hospital.">
+    <title>Patient & Visitor Guide | The New Era Hospital</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/app.js" defer></script>
+    <style>
+        .visitor-page .page-hero {
+            height: auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .visitor-page .page-hero .hero-image {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .visitor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .visitor-card {
+            padding: 30px 25px;
+            background: #ffffff;
+            border: 1px solid #e0e4e9;
+            border-top: 3px solid #D4AF70;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(8, 27, 51, 0.06);
+            transition: transform 0.3s;
+        }
+
+        .visitor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .visitor-card i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            background: #081B33;
+            color: #D4AF70;
+            border-radius: 50%;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .visitor-card h3 {
+            color: #081B33;
+            margin-bottom: 15px;
+        }
+
+        .visitor-card p {
+            line-height: 1.8;
+        }
+
+        .sanctuary-feature {
+            max-width: 1350px;
+            margin: 35px auto 0;
+            text-align: center;
+        }
+
+        .sanctuary-feature img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border: 2px solid #D4AF70;
+            border-radius: 6px;
+            cursor: zoom-in;
+        }
+
+        .sanctuary-feature figcaption {
+            margin-top: 20px;
+            color: #081B33;
+            font-size: 18px;
+        }
+
+        .sanctuary-description {
+            max-width: 1000px;
+            margin: 35px auto 0;
+            text-align: center;
+            line-height: 1.9;
+        }
+
+        .sanctuary-description p {
+            margin-bottom: 20px;
+        }
+
+        .sanctuary-message {
+            max-width: 1100px;
+            margin: 35px auto 0;
+            padding: 35px;
+            background: #081B33;
+            color: #ffffff;
+            border: 2px solid #D4AF70;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .sanctuary-message i {
+            font-size: 40px;
+            color: #D4AF70;
+            margin-bottom: 20px;
+        }
+
+        .sanctuary-message h3 {
+            color: #D4AF70;
+            margin-bottom: 15px;
+        }
+
+        .sanctuary-message p {
+            color: #ffffff;
+            line-height: 1.8;
+        }
+
+        .visitor-information-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            margin-top: 35px;
+        }
+
+        .visitor-information-card {
+            padding: 30px;
+            background: #ffffff;
+            border: 1px solid #e0e4e9;
+            border-top: 3px solid #D4AF70;
+            border-radius: 6px;
+        }
+
+        .visitor-information-card i {
+            color: #B28B48;
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .visitor-information-card h3 {
+            color: #081B33;
+            margin-bottom: 15px;
+        }
+
+        .visitor-information-card ul {
+            padding-left: 22px;
+            line-height: 1.9;
+        }
+
+        .visitor-information-card p {
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .visitor-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .visitor-grid,
+            .visitor-information-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .visitor-card,
+            .visitor-information-card,
+            .sanctuary-message {
+                padding: 22px;
+            }
+
+            .sanctuary-feature figcaption {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><i class="fa-solid fa-clock"></i> Emergency Care — 24 Hours a Day</span>
+            <span><i class="fa-solid fa-phone"></i> Life-Threatening Emergency: 911</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo">
+                <div class="brand-text">
+                    <span class="brand-name">The New Era Hospital</span>
+                    <span class="brand-tagline">A New Vision of Healthcare</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="doctors.html">Our Doctors</a></li>
+                <li><a href="patient-visitor-guide.html" class="active" aria-current="page">Patient & Visitor Guide</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+                <li><a href="medical-facilities.html">Medical Facilities</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="visitor-page">
+        <section class="hero page-hero">
+            <img src="images/patient-visitor-guide-banner.png" alt="A peaceful hospital garden with flowers, benches and a beautiful waterfall" class="hero-image" fetchpriority="high">
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">A Warm Welcome, Every Step of the Way</span>
+                <h1>Patient & Visitor Guide</h1>
+                <p>Whether you are receiving medical care, accompanying a loved one or visiting a patient, our vision is to make every hospital experience as comfortable, respectful and reassuring as possible.</p>
+            </div>
+
+            <div class="visitor-grid">
+                <article class="visitor-card">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <h3>Preparing for Your Visit</h3>
+                    <p>Bring your identification, health card, relevant medical documents and current medication information when attending a scheduled medical appointment.</p>
+                </article>
+
+                <article class="visitor-card">
+                    <i class="fa-solid fa-people-group"></i>
+                    <h3>Visiting Your Loved Ones</h3>
+                    <p>Family members and loved ones play an important role in emotional well-being and recovery. Our vision encourages meaningful visits while respecting patient privacy and medical needs.</p>
+                </article>
+
+                <article class="visitor-card">
+                    <i class="fa-solid fa-shower"></i>
+                    <h3>Family Comfort & Wellness</h3>
+                    <p>Our hospital-wide family wellness concept includes private showers, changing facilities and dedicated spaces for families accompanying hospitalized loved ones.</p>
+                </article>
+
+                <article class="visitor-card">
+                    <i class="fa-solid fa-wheelchair"></i>
+                    <h3>Accessibility & Navigation</h3>
+                    <p>Accessible entrances, elevators, clear department directories and mobility assistance are central to our vision of an inclusive hospital environment.</p>
+                </article>
+
+                <article class="visitor-card">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>Dining & Refreshments</h3>
+                    <p>Our hospital cafeteria concept offers a welcoming environment where patients, visitors and healthcare professionals can enjoy meals, refreshments and moments of rest.</p>
+                </article>
+
+                <article class="visitor-card">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <h3>Patient Rights & Responsibilities</h3>
+                    <p>Every patient deserves dignity, confidentiality, respectful communication and participation in healthcare decisions. Mutual respect helps create a supportive environment for everyone.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section family-section">
+            <div class="section-heading">
+                <span class="eyebrow">Hope Beyond Medicine</span>
+                <h2>The Sanctuary of Hope</h2>
+                <p>A Place of Prayer, Peace & Reflection</p>
+            </div>
+
+            <figure class="sanctuary-feature">
+                <img src="images/sanctuary-of-hope.png" alt="A peaceful multifaith hospital sanctuary with wooden benches, stained-glass windows, flowers and an open book" class="lightbox-image" data-caption="The Sanctuary of Hope — A Place of Prayer, Peace and Reflection." loading="lazy">
+                <figcaption>The Sanctuary of Hope — A Place of Prayer, Peace & Reflection</figcaption>
+            </figure>
+
+            <div class="sanctuary-description">
+                <p>Within the walls of a hospital, there are moments when words are difficult to find, when uncertainty weighs heavily and when the heart needs somewhere peaceful to rest.</p>
+
+                <p>The Sanctuary of Hope is envisioned as a dedicated space where patients, families, visitors and healthcare professionals can find comfort, pray, meditate or simply spend a quiet moment in reflection.</p>
+
+                <p>Whether someone is preparing for surgery, awaiting medical news, celebrating recovery, grieving a loved one or seeking strength during a difficult day, this sanctuary offers an environment of peace and understanding.</p>
+
+                <p>People of every faith, culture, spiritual tradition and personal belief are welcome. No religious affiliation is required, and everyone is free to reflect in their own way.</p>
+            </div>
+
+            <div class="sanctuary-message">
+                <i class="fa-solid fa-dove"></i>
+                <h3>One Sanctuary. Many Beliefs. Shared Humanity.</h3>
+                <p>Hope belongs to everyone. Our sanctuary represents a commitment to respecting individual beliefs while recognizing the universal human need for comfort, compassion and peace.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">Supporting Every Hospital Journey</span>
+                <h2>Helpful Information for Patients & Visitors</h2>
+                <p>Thoughtful preparation and mutual consideration can contribute to a safer and more comfortable hospital experience.</p>
+            </div>
+
+            <div class="visitor-information-grid">
+                <article class="visitor-information-card">
+                    <i class="fa-solid fa-suitcase-medical"></i>
+                    <h3>What to Bring</h3>
+                    <ul>
+                        <li>Health card and personal identification</li>
+                        <li>Appointment or referral documents</li>
+                        <li>Current medication and allergy information</li>
+                        <li>Essential personal hygiene items</li>
+                        <li>Comfortable clothing for an extended stay</li>
+                        <li>Emergency contact information</li>
+                    </ul>
+                </article>
+
+                <article class="visitor-information-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <h3>Visiting Arrangements</h3>
+                    <p>Visiting arrangements should consider the patient's condition, preferences, treatment schedule and departmental safety requirements.</p>
+                    <p>Visitors are encouraged to confirm applicable visiting arrangements with the appropriate healthcare team before arriving.</p>
+                </article>
+
+                <article class="visitor-information-card">
+                    <i class="fa-solid fa-hands-bubbles"></i>
+                    <h3>Health, Hygiene & Safety</h3>
+                    <ul>
+                        <li>Practice appropriate hand hygiene.</li>
+                        <li>Respect infection prevention requirements.</li>
+                        <li>Avoid visiting when experiencing contagious illness.</li>
+                        <li>Follow healthcare professionals' instructions.</li>
+                        <li>Respect restricted medical areas.</li>
+                    </ul>
+                </article>
+
+                <article class="visitor-information-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Privacy, Dignity & Respect</h3>
+                    <p>Patients deserve a peaceful environment where their privacy, cultural values and personal choices are respected.</p>
+                    <p>Visitors should avoid photographing or recording patients and staff without appropriate permission and respect confidential medical conversations.</p>
+                </article>
+
+                <article class="visitor-information-card">
+                    <i class="fa-solid fa-bed"></i>
+                    <h3>Extended Family Support</h3>
+                    <p>Our six-floor hospital concept recognizes that families may spend extended periods accompanying loved ones during hospitalization, surgery, critical illness or pediatric care.</p>
+                    <p>Dedicated family wellness facilities are envisioned throughout the hospital, not exclusively within maternity or pediatric departments.</p>
+                </article>
+
+                <article class="visitor-information-card">
+                    <i class="fa-solid fa-comments"></i>
+                    <h3>Communication & Cultural Understanding</h3>
+                    <p>Our vision encourages respectful communication with patients and families from diverse cultural, linguistic and spiritual backgrounds.</p>
+                    <p>Every individual deserves to feel heard, understood and respected throughout their healthcare journey.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mission-banner">
+            <span class="eyebrow">Compassion Without Boundaries</span>
+            <h2>Caring for the Person, Not Just the Illness.</h2>
+            <p>Physical care, emotional comfort, spiritual freedom and human dignity belong together in our vision of healthcare.</p>
+            <div class="hero-buttons">
+                <a href="medical-facilities.html" class="btn btn-gold">Explore Our Facilities</a>
+                <a href="contact.html" class="btn btn-outline">Contact Us</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo" loading="lazy">
+                <h3>The New Era Hospital</h3>
+                <p>A New Vision of Healthcare</p>
+                <p>Compassion, dignity, innovation and excellence.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="departments.html">Departments</a>
+                <a href="doctors.html">Our Doctors</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Patient Resources</h3>
+                <a href="patient-visitor-guide.html">Patient & Visitor Guide</a>
+                <a href="contact.html">Appointments</a>
+                <a href="medical-facilities.html">Medical Facilities</a>
+                <a href="emergency.html">Emergency Services</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+                <p><i class="fa-solid fa-location-dot"></i> Canada</p>
+                <p><i class="fa-solid fa-phone"></i> Emergency: 911</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 The New Era Hospital. All rights reserved.</p>
+            <p>Fictional healthcare concept created for a web development portfolio. Not an operating medical facility.</p>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+        <img id="lightboxImage" src="" alt="">
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+</body>
+</html>

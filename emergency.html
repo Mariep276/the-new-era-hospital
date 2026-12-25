@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the emergency and trauma care vision of The New Era Hospital.">
+    <title>Emergency | The New Era Hospital</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/app.js" defer></script>
+    <style>
+        .emergency-page .page-hero {
+            height: auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .emergency-page .page-hero .hero-image {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .emergency-notice {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #081B33;
+            color: #ffffff;
+            border: 2px solid #D4AF70;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .emergency-notice h2 {
+            color: #D4AF70;
+            margin-bottom: 15px;
+        }
+
+        .emergency-notice p {
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .emergency-notice i {
+            color: #D4AF70;
+            margin-right: 8px;
+        }
+
+        .emergency-information {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            margin-top: 35px;
+        }
+
+        .emergency-info-card {
+            padding: 30px;
+            background: #ffffff;
+            border: 1px solid #e0e4e9;
+            border-top: 3px solid #D4AF70;
+            border-radius: 6px;
+            box-shadow: 0 8px 25px rgba(8, 27, 51, 0.06);
+        }
+
+        .emergency-info-card i {
+            font-size: 32px;
+            color: #B28B48;
+            margin-bottom: 18px;
+        }
+
+        .emergency-info-card h3 {
+            color: #081B33;
+            margin-bottom: 15px;
+        }
+
+        .emergency-info-card ul {
+            padding-left: 22px;
+            line-height: 1.9;
+        }
+
+        .emergency-campus {
+            max-width: 1350px;
+            margin: 35px auto 0;
+            text-align: center;
+        }
+
+        .emergency-campus img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border: 2px solid #D4AF70;
+            border-radius: 6px;
+            cursor: zoom-in;
+        }
+
+        .emergency-campus figcaption {
+            margin-top: 20px;
+            color: #081B33;
+            font-size: 18px;
+        }
+
+        .emergency-concept-note {
+            max-width: 1000px;
+            margin: 30px auto 0;
+            padding: 20px;
+            background: #FFF9EF;
+            border-left: 4px solid #D4AF70;
+            text-align: left;
+        }
+
+        @media (max-width: 700px) {
+            .emergency-information {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .emergency-info-card,
+            .emergency-notice {
+                padding: 22px;
+            }
+
+            .emergency-campus figcaption {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><i class="fa-solid fa-clock"></i> Emergency Care — 24 Hours a Day</span>
+            <span><i class="fa-solid fa-phone"></i> Life-Threatening Emergency: 911</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo">
+                <div class="brand-text">
+                    <span class="brand-name">The New Era Hospital</span>
+                    <span class="brand-tagline">A New Vision of Healthcare</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="doctors.html">Our Doctors</a></li>
+                <li><a href="patient-visitor-guide.html">Patient & Visitor Guide</a></li>
+                <li><a href="emergency.html" class="active" aria-current="page">Emergency</a></li>
+                <li><a href="medical-facilities.html">Medical Facilities</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="emergency-page">
+        <section class="hero page-hero">
+            <img src="images/emergency-banner.png" alt="The New Era Hospital emergency entrance" class="hero-image" fetchpriority="high">
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">When Every Moment Matters</span>
+                <h1>Emergency & Trauma Services</h1>
+                <p>Compassionate care. Coordinated response. A commitment to every life.</p>
+            </div>
+
+            <div class="emergency-notice">
+                <h2><i class="fa-solid fa-phone-volume"></i> Life-Threatening Emergency?</h2>
+                <p>Call 911 immediately if you or someone else is experiencing a life-threatening medical emergency.</p>
+                <p>Do not use an online appointment or contact form to request emergency assistance.</p>
+            </div>
+
+            <div class="section-heading">
+                <h2>Emergency Care When It Matters Most</h2>
+                <p>Our hospital concept envisions a dedicated emergency department where medical expertise, compassion and coordinated patient care come together around the clock.</p>
+            </div>
+
+            <div class="emergency-information">
+                <article class="emergency-info-card">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <h3>When to Seek Emergency Care</h3>
+                    <ul>
+                        <li>Severe chest pain or difficulty breathing</li>
+                        <li>Signs of a stroke</li>
+                        <li>Serious injuries or accidents</li>
+                        <li>Uncontrolled bleeding</li>
+                        <li>Loss of consciousness</li>
+                        <li>Severe allergic reactions</li>
+                    </ul>
+                </article>
+
+                <article class="emergency-info-card">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h3>Emergency Assessment & Triage</h3>
+                    <p>Emergency departments assess patients according to the urgency and severity of their medical condition rather than simply their order of arrival.</p>
+                    <p>Patients requiring immediate medical intervention receive priority.</p>
+                </article>
+
+                <article class="emergency-info-card">
+                    <i class="fa-solid fa-truck-medical"></i>
+                    <h3>Emergency Access & Arrival</h3>
+                    <p>Our architectural vision incorporates a clearly identified emergency entrance and dedicated ambulance access, supporting coordinated patient arrivals and transfers.</p>
+                </article>
+
+                <article class="emergency-info-card">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <h3>Care for Patients & Families</h3>
+                    <p>We envision an environment where patients and their loved ones are treated with dignity, compassion, respect and understanding during difficult moments.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section family-section">
+            <div class="section-heading">
+                <span class="eyebrow">Designed Around Accessibility</span>
+                <h2>Our Hospital & Emergency Entrance</h2>
+                <p>A welcoming hospital campus with dedicated access to emergency medical services.</p>
+            </div>
+
+            <figure class="emergency-campus">
+                <img src="images/gallery-image1.png" alt="The New Era Hospital campus showing the main entrance and dedicated emergency entrance with ambulance access" class="lightbox-image" data-caption="The New Era Hospital — Main Entrance and Emergency Department." loading="lazy">
+                <figcaption>The New Era Hospital — Main Entrance & Emergency Department</figcaption>
+            </figure>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">Prepared to Support You</span>
+                <h2>Preparing for an Emergency Visit</h2>
+            </div>
+
+            <div class="emergency-information">
+                <article class="emergency-info-card">
+                    <i class="fa-solid fa-id-card"></i>
+                    <h3>What to Bring, If Available</h3>
+                    <ul>
+                        <li>Health card and identification</li>
+                        <li>Current medication list</li>
+                        <li>Known allergies</li>
+                        <li>Relevant medical information</li>
+                        <li>Emergency contact information</li>
+                    </ul>
+                    <p>Never delay emergency care to collect documents or personal belongings.</p>
+                </article>
+
+                <article class="emergency-info-card">
+                    <i class="fa-solid fa-people-group"></i>
+                    <h3>Supporting Your Loved Ones</h3>
+                    <p>Families and caregivers are an important part of the patient experience. Our vision recognizes the importance of communication, emotional support and respect for patient privacy.</p>
+                    <a href="patient-visitor-guide.html" class="btn btn-primary">Patient & Visitor Guide</a>
+                </article>
+            </div>
+
+            <div class="emergency-concept-note">
+                <p><strong>Important:</strong> The New Era Hospital is a fictional healthcare concept created for a web development portfolio. It does not provide actual medical services. For a real medical emergency in Canada, call 911.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo" loading="lazy">
+                <h3>The New Era Hospital</h3>
+                <p>A New Vision of Healthcare</p>
+                <p>Compassion, dignity, innovation and excellence.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="departments.html">Departments</a>
+                <a href="doctors.html">Our Doctors</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Patient Resources</h3>
+                <a href="patient-visitor-guide.html">Patient & Visitor Guide</a>
+                <a href="contact.html">Appointments</a>
+                <a href="medical-facilities.html">Medical Facilities</a>
+                <a href="emergency.html">Emergency Services</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+                <p><i class="fa-solid fa-location-dot"></i> Canada</p>
+                <p><i class="fa-solid fa-phone"></i> Emergency: 911</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 The New Era Hospital. All rights reserved.</p>
+            <p>Fictional healthcare concept created for a web development portfolio. Not an operating medical facility.</p>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+        <img id="lightboxImage" src="" alt="">
+        <p id="lightboxCaption"></p>
+    </div>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+</body>
+</html>

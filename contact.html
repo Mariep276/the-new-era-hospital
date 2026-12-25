@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore appointment requests, general inquiries and patient support at The New Era Hospital.">
+    <title>Contact | The New Era Hospital</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="js/app.js" defer></script>
+    <style>
+        .contact-page .page-hero {
+            height: auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .contact-page .page-hero .hero-image {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 35px;
+            margin-top: 35px;
+            align-items: start;
+        }
+
+        .contact-panel {
+            min-width: 0;
+            padding: 35px;
+            background: #ffffff;
+            border: 1px solid #e0e4e9;
+            border-top: 4px solid #D4AF70;
+            border-radius: 6px;
+            box-shadow: 0 8px 25px rgba(8, 27, 51, 0.07);
+        }
+
+        .contact-panel h2 {
+            color: #081B33;
+            margin-bottom: 15px;
+        }
+
+        .contact-panel > p {
+            margin-bottom: 25px;
+        }
+
+        .contact-notice {
+            padding: 20px;
+            margin-bottom: 25px;
+            background: #FFF9EF;
+            border-left: 4px solid #D4AF70;
+            color: #081B33;
+            line-height: 1.8;
+        }
+
+        .contact-fields {
+            border: 0;
+            padding: 0;
+            margin: 0;
+            min-width: 0;
+        }
+
+        .contact-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .contact-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .contact-field label {
+            color: #081B33;
+            font-weight: 600;
+        }
+
+        .contact-field input,
+        .contact-field select,
+        .contact-field textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #ccd2da;
+            border-radius: 4px;
+            background: #ffffff;
+            color: #081B33;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .contact-field textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .contact-field input:focus,
+        .contact-field select:focus,
+        .contact-field textarea:focus {
+            outline: 2px solid #D4AF70;
+            outline-offset: 2px;
+            border-color: #D4AF70;
+        }
+
+        .contact-full-width {
+            grid-column: 1 / -1;
+        }
+
+        .contact-required {
+            color: #9B2535;
+        }
+
+        .contact-dynamic-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border: 0;
+            border-top: 1px solid #e0e4e9;
+            min-width: 0;
+        }
+
+        .contact-dynamic-section legend {
+            color: #081B33;
+            font-weight: 600;
+            padding-right: 12px;
+        }
+
+        .contact-page [hidden] {
+            display: none !important;
+        }
+
+        .contact-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 25px;
+            line-height: 1.7;
+        }
+
+        .contact-consent input {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 5px;
+            accent-color: #081B33;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .contact-submit,
+        .contact-reset {
+            padding: 15px 25px;
+            border: 2px solid #081B33;
+            border-radius: 4px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .contact-submit {
+            background: #081B33;
+            color: #ffffff;
+        }
+
+        .contact-submit:hover {
+            background: #D4AF70;
+            border-color: #D4AF70;
+            color: #081B33;
+        }
+
+        .contact-reset {
+            background: #ffffff;
+            color: #081B33;
+        }
+
+        .contact-reset:hover {
+            background: #081B33;
+            color: #ffffff;
+        }
+
+        .contact-status {
+            margin-top: 25px;
+            padding: 20px;
+            background: #edf7ef;
+            border: 1px solid #9ac7a3;
+            border-radius: 4px;
+            color: #205b30;
+            line-height: 1.8;
+        }
+
+        .contact-sidebar {
+            display: grid;
+            gap: 25px;
+        }
+
+        .contact-info-card {
+            padding: 28px;
+            background: #ffffff;
+            border: 1px solid #e0e4e9;
+            border-top: 3px solid #D4AF70;
+            border-radius: 6px;
+        }
+
+        .contact-info-card i {
+            color: #B28B48;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info-card h3 {
+            color: #081B33;
+            margin-bottom: 15px;
+        }
+
+        .contact-info-card p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .contact-emergency-card {
+            padding: 28px;
+            background: #081B33;
+            color: #ffffff;
+            border: 2px solid #D4AF70;
+            border-radius: 6px;
+        }
+
+        .contact-emergency-card i {
+            color: #D4AF70;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .contact-emergency-card h3 {
+            color: #D4AF70;
+            margin-bottom: 15px;
+        }
+
+        .contact-emergency-card p {
+            color: #ffffff;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .contact-values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .contact-value-card {
+            padding: 30px 25px;
+            background: #ffffff;
+            border: 1px solid #e0e4e9;
+            border-top: 3px solid #D4AF70;
+            border-radius: 6px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(8, 27, 51, 0.06);
+        }
+
+        .contact-value-card i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 75px;
+            height: 75px;
+            background: #081B33;
+            color: #D4AF70;
+            border-radius: 50%;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .contact-value-card h3 {
+            color: #081B33;
+            margin-bottom: 15px;
+        }
+
+        .contact-value-card p {
+            line-height: 1.8;
+        }
+
+        @media (max-width: 950px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .contact-form-grid,
+            .contact-values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-panel,
+            .contact-info-card,
+            .contact-emergency-card,
+            .contact-value-card {
+                padding: 22px;
+            }
+
+            .contact-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><i class="fa-solid fa-clock"></i> Emergency Care — 24 Hours a Day</span>
+            <span><i class="fa-solid fa-phone"></i> Life-Threatening Emergency: 911</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo">
+                <div class="brand-text">
+                    <span class="brand-name">The New Era Hospital</span>
+                    <span class="brand-tagline">A New Vision of Healthcare</span>
+                </div>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="doctors.html">Our Doctors</a></li>
+                <li><a href="patient-visitor-guide.html">Patient & Visitor Guide</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+                <li><a href="medical-facilities.html">Medical Facilities</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+        <section class="hero page-hero">
+            <img src="images/contact-banner.png" alt="A welcoming healthcare environment at The New Era Hospital" class="hero-image" fetchpriority="high">
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <span class="eyebrow">Every Conversation Matters</span>
+                <h1>Contact Us</h1>
+                <p>Whether you wish to request an appointment, explore our medical services or seek general information, your healthcare journey begins with a conversation.</p>
+            </div>
+
+            <div class="contact-layout">
+                <div class="contact-panel" id="contact-form">
+                    <h2>How Can We Help You?</h2>
+                    <p>Select the purpose of your inquiry. Fields marked with an asterisk are required.</p>
+
+                    <div class="contact-notice" id="contactDemoNotice">
+                        <strong><i class="fa-solid fa-circle-info"></i> Portfolio Demonstration</strong>
+                        <p>This is a fictional hospital. Use invented information only. This form does not transmit or save information, send messages or schedule real medical appointments.</p>
+                    </div>
+
+                    <form id="hospitalContactForm" autocomplete="off" aria-describedby="contactDemoNotice">
+                        <fieldset class="contact-fields" id="contactFields" disabled>
+                            <div class="contact-form-grid">
+                                <div class="contact-field contact-full-width">
+                                    <label for="inquiryType">How Can We Assist You? <span class="contact-required">*</span></label>
+                                    <select id="inquiryType" required>
+                                        <option value="">Select your reason for contacting us</option>
+                                        <option value="appointment">Request an Appointment</option>
+                                        <option value="general">General Information</option>
+                                        <option value="departments">Medical Departments</option>
+                                        <option value="family">Patient & Family Support</option>
+                                        <option value="visitor">Patient & Visitor Information</option>
+                                        <option value="facilities">Medical Facilities</option>
+                                        <option value="accessibility">Accessibility Services</option>
+                                        <option value="spiritual">Spiritual Care & Sanctuary of Hope</option>
+                                        <option value="careers">Professional Opportunities</option>
+                                        <option value="international">International Medical Collaboration</option>
+                                        <option value="feedback">Compliments & Suggestions</option>
+                                        <option value="other">Other Inquiry</option>
+                                    </select>
+                                </div>
+
+                                <div class="contact-field">
+                                    <label for="firstName">First Name <span class="contact-required">*</span></label>
+                                    <input type="text" id="firstName" placeholder="Example: Jane" maxlength="60" required>
+                                </div>
+
+                                <div class="contact-field">
+                                    <label for="lastName">Last Name <span class="contact-required">*</span></label>
+                                    <input type="text" id="lastName" placeholder="Example: Sample" maxlength="60" required>
+                                </div>
+
+                                <div class="contact-field">
+                                    <label for="emailAddress">Email Address <span class="contact-required">*</span></label>
+                                    <input type="email" id="emailAddress" placeholder="jane@example.com" required>
+                                </div>
+
+                                <div class="contact-field">
+                                    <label for="phoneNumber">Telephone Number <span id="phoneRequired">(Optional)</span></label>
+                                    <input type="tel" id="phoneNumber" placeholder="416-555-0100" maxlength="25">
+                                </div>
+                            </div>
+
+                            <fieldset class="contact-dynamic-section" id="appointmentSection" hidden disabled>
+                                <legend>Appointment Details</legend>
+
+                                <div class="contact-form-grid">
+                                    <div class="contact-field contact-full-width">
+                                        <label for="medicalDepartment">Medical Department <span class="contact-required">*</span></label>
+                                        <select id="medicalDepartment" required>
+                                            <option value="">Select a department</option>
+                                            <option>Cardiology</option>
+                                            <option>Neurology</option>
+                                            <option>Oncology & Chemotherapy</option>
+                                            <option>Diabetes Care Center</option>
+                                            <option>Ophthalmology</option>
+                                            <option>Podiatry</option>
+                                            <option>Orthopedics</option>
+                                            <option>Gastroenterology</option>
+                                            <option>Respiratory Care</option>
+                                            <option>Maternity Care</option>
+                                            <option>Pediatrics</option>
+                                            <option>Gynecology</option>
+                                            <option>Family Medicine</option>
+                                            <option>Nutrition & Dietetics</option>
+                                            <option>Surgical Consultation</option>
+                                            <option>Radiology & X-Ray</option>
+                                            <option>CT Scan & Medical Imaging</option>
+                                            <option>Ultrasound & Sonography</option>
+                                            <option>Dialysis & Renal Care</option>
+                                            <option>Rehabilitation & Physiotherapy</option>
+                                            <option>Specialist Consultation</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="contact-field contact-full-width">
+                                        <label for="appointmentType">Appointment Type <span class="contact-required">*</span></label>
+                                        <select id="appointmentType" required>
+                                            <option value="">Select appointment type</option>
+                                            <option>First Consultation</option>
+                                            <option>Follow-Up Appointment</option>
+                                            <option>Specialist Consultation</option>
+                                            <option>Diagnostic Examination</option>
+                                            <option>Routine Medical Examination</option>
+                                            <option>Postoperative Follow-Up</option>
+                                            <option>Rehabilitation Session</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="contact-field">
+                                        <label for="appointmentDate">Preferred Date <span class="contact-required">*</span></label>
+                                        <input type="date" id="appointmentDate" required>
+                                    </div>
+
+                                    <div class="contact-field">
+                                        <label for="appointmentTime">Preferred Time <span class="contact-required">*</span></label>
+                                        <select id="appointmentTime" required>
+                                            <option value="">Select a preference</option>
+                                            <option>Morning</option>
+                                            <option>Afternoon</option>
+                                            <option>Any Available Time</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="contact-dynamic-section" id="messageSection" hidden disabled>
+                                <legend>Inquiry Details</legend>
+
+                                <div class="contact-form-grid">
+                                    <div class="contact-field contact-full-width">
+                                        <label for="messageSubject">Subject <span class="contact-required">*</span></label>
+                                        <input type="text" id="messageSubject" placeholder="Enter your subject" maxlength="120" required>
+                                    </div>
+
+                                    <div class="contact-field contact-full-width">
+                                        <label for="contactMessage">Your Message <span class="contact-required">*</span></label>
+                                        <textarea id="contactMessage" placeholder="Enter a fictional message. Do not include confidential or medical information." minlength="10" maxlength="1500" required></textarea>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <div class="contact-consent">
+                                <input type="checkbox" id="contactConsent" required>
+                                <label for="contactConsent">I understand that this is a portfolio demonstration and does not send an actual message or schedule a real medical appointment.</label>
+                            </div>
+
+                            <div class="contact-actions">
+                                <button type="submit" class="contact-submit" id="contactSubmit">
+                                    <i class="fa-solid fa-paper-plane"></i> <span id="submitText">Submit Demo Request</span>
+                                </button>
+                                <button type="reset" class="contact-reset">
+                                    <i class="fa-solid fa-rotate-left"></i> Reset Form
+                                </button>
+                            </div>
+                        </fieldset>
+
+                        <div class="contact-status" id="contactStatus" role="status" aria-live="polite" hidden></div>
+                    </form>
+
+                    <noscript>
+                        <p>JavaScript must be enabled to use this demonstration form.</p>
+                    </noscript>
+                </div>
+
+              <aside class="contact-sidebar">
+    <article class="contact-info-card">
+        <i class="fa-solid fa-calendar-check"></i>
+        <h3>Request an Appointment</h3>
+        <p>Select Request an Appointment in the contact form to choose your medical department, consultation type and preferred date.</p>
+        <p>Appointment availability would depend on referral requirements and the medical professional's schedule.</p>
+    </article>
+
+    <article class="contact-emergency-card">
+        <i class="fa-solid fa-truck-medical"></i>
+        <h3>Medical Emergency?</h3>
+        <p>Never use a contact form to request emergency medical assistance.</p>
+        <p>For a life-threatening emergency in Canada, call 911 immediately.</p>
+        <a href="emergency.html" class="btn btn-gold">Emergency Information</a>
+    </article>
+</aside>  
+            </div>
+        </section>
+
+        <section class="section">
+    <div class="section-heading">
+        <span class="eyebrow">Here to Support You</span>
+        <h2>Helpful Information</h2>
+    </div>
+
+    <div class="contact-values-grid">
+        <article class="contact-value-card">
+            <i class="fa-solid fa-people-group"></i>
+            <h3>Patient & Family Support</h3>
+            <p>Explore our family wellness facilities and The Sanctuary of Hope.</p>
+            <a href="patient-visitor-guide.html" class="btn btn-gold">Visitor Guide</a>
+        </article>
+
+        <article class="contact-value-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Privacy & Confidentiality</h3>
+            <p>Never submit medical records or confidential patient information through this demonstration.</p>
+        </article>
+
+        <article class="contact-value-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <h3>Our Location</h3>
+            <p>Canada</p>
+            <p>A fictional Canadian healthcare concept without an operating physical address.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section family-section">
+            <div class="section-heading">
+                <span class="eyebrow">Listening. Understanding. Improving.</span>
+                <h2>Your Voice Matters</h2>
+                <p>Every meaningful conversation offers an opportunity to better understand the needs of patients, families and communities.</p>
+            </div>
+
+            <div class="contact-values-grid">
+                <article class="contact-value-card">
+                    <i class="fa-solid fa-comments"></i>
+                    <h3>Open Communication</h3>
+                    <p>Encouraging respectful conversations, clear information and meaningful dialogue.</p>
+                </article>
+
+                <article class="contact-value-card">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <h3>Compassionate Assistance</h3>
+                    <p>Recognizing that every question, concern and experience deserves patience and understanding.</p>
+                </article>
+
+                <article class="contact-value-card">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <h3>Continuous Improvement</h3>
+                    <p>Valuing constructive feedback as part of a continuing commitment to healthcare excellence.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mission-banner">
+            <span class="eyebrow">The New Era Hospital</span>
+            <h2>A New Vision of Healthcare</h2>
+            <p>Where knowledge meets compassion, innovation serves humanity and every life is treated with dignity.</p>
+            <div class="hero-buttons">
+                <a href="index.html" class="btn btn-gold">Return to Home</a>
+                <a href="about.html" class="btn btn-outline">Discover Our Vision</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="The New Era Hospital logo" loading="lazy">
+                <h3>The New Era Hospital</h3>
+                <p>A New Vision of Healthcare</p>
+                <p>Compassion, dignity, innovation and excellence.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="departments.html">Departments</a>
+                <a href="doctors.html">Our Doctors</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Patient Resources</h3>
+                <a href="patient-visitor-guide.html">Patient & Visitor Guide</a>
+                <a href="contact.html?purpose=appointment#contact-form">Request an Appointment</a>
+                <a href="medical-facilities.html">Medical Facilities</a>
+                <a href="emergency.html">Emergency Services</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+                <p><i class="fa-solid fa-location-dot"></i> Canada</p>
+                <p><i class="fa-solid fa-phone"></i> Emergency: 911</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 The New Era Hospital. All rights reserved.</p>
+            <p>Fictional healthcare concept created for a web development portfolio. Not an operating medical facility.</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" hidden>
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("hospitalContactForm");
+            const fields = document.getElementById("contactFields");
+            const inquiryType = document.getElementById("inquiryType");
+            const appointmentSection = document.getElementById("appointmentSection");
+            const messageSection = document.getElementById("messageSection");
+            const appointmentDate = document.getElementById("appointmentDate");
+            const phoneNumber = document.getElementById("phoneNumber");
+            const phoneRequired = document.getElementById("phoneRequired");
+            const submitText = document.getElementById("submitText");
+            const status = document.getElementById("contactStatus");
+
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, "0");
+            const day = String(today.getDate()).padStart(2, "0");
+
+            appointmentDate.min = `${year}-${month}-${day}`;
+
+            function updateForm() {
+                const isAppointment = inquiryType.value === "appointment";
+                const isMessage = inquiryType.value !== "" && !isAppointment;
+
+                appointmentSection.hidden = !isAppointment;
+                appointmentSection.disabled = !isAppointment;
+
+                messageSection.hidden = !isMessage;
+                messageSection.disabled = !isMessage;
+
+                phoneNumber.required = isAppointment;
+                phoneRequired.textContent = isAppointment ? "*" : "(Optional)";
+                phoneRequired.classList.toggle("contact-required", isAppointment);
+
+                if (isAppointment) {
+                    submitText.textContent = "Request Demo Appointment";
+                } else if (isMessage) {
+                    submitText.textContent = "Send Demo Message";
+                } else {
+                    submitText.textContent = "Submit Demo Request";
+                }
+            }
+
+            inquiryType.addEventListener("change", function () {
+                status.hidden = true;
+                status.textContent = "";
+                updateForm();
+            });
+
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                const isAppointment = inquiryType.value === "appointment";
+
+                form.reset();
+
+                if (isAppointment) {
+                    status.textContent = "Appointment demonstration completed successfully. No information has been transmitted or saved, and no actual appointment has been scheduled.";
+                } else {
+                    status.textContent = "Thank you! Your contact demonstration has been completed successfully. No message or personal information has been transmitted or saved.";
+                }
+
+                status.hidden = false;
+            });
+
+            form.addEventListener("reset", function () {
+                status.hidden = true;
+                status.textContent = "";
+                setTimeout(updateForm, 0);
+            });
+
+            const parameters = new URLSearchParams(window.location.search);
+
+            if (parameters.get("purpose") === "appointment") {
+                inquiryType.value = "appointment";
+            }
+
+            fields.disabled = false;
+            updateForm();
+        });
+    </script>
+</body>
+</html>
