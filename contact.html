@@ -377,10 +377,9 @@
 
                     <div class="contact-notice" id="contactDemoNotice">
                         <strong><i class="fa-solid fa-circle-info"></i> Portfolio Demonstration</strong>
-                        <p>This is a fictional hospital. Use invented information only. This form does not transmit or save information, send messages or schedule real medical appointments.</p>
+                    <p>This is a fictional hospital created for a web development portfolio. Medical appointments are simulated only. Portfolio feedback may be transmitted through Formspree. Do not submit personal, confidential or medical information.</p>
                     </div>
-
-                    <form id="hospitalContactForm" autocomplete="off" aria-describedby="contactDemoNotice">
+                     <form id="hospitalContactForm" action="https://formspree.io/f/mbgyqydy" method="POST" autocomplete="off" aria-describedby="contactDemoNotice">
                         <fieldset class="contact-fields" id="contactFields" disabled>
                             <div class="contact-form-grid">
                                 <div class="contact-field contact-full-width">
@@ -397,7 +396,7 @@
                                         <option value="spiritual">Spiritual Care & Sanctuary of Hope</option>
                                         <option value="careers">Professional Opportunities</option>
                                         <option value="international">International Medical Collaboration</option>
-                                        <option value="feedback">Compliments & Suggestions</option>
+                                        <option value="feedback">Portfolio Feedback & Suggestions</option>
                                         <option value="other">Other Inquiry</option>
                                     </select>
                                 </div>
@@ -504,7 +503,7 @@
 
                             <div class="contact-consent">
                                 <input type="checkbox" id="contactConsent" required>
-                                <label for="contactConsent">I understand that this is a portfolio demonstration and does not send an actual message or schedule a real medical appointment.</label>
+                                <label for="contactConsent">I understand that this is a fictional hospital. Appointment requests are simulated, and portfolio feedback may be transmitted through Formspree. I will not submit personal, confidential or medical information.</label>
                             </div>
 
                             <div class="contact-actions">
@@ -704,27 +703,46 @@
                 updateForm();
             });
 
-            form.addEventListener("submit", function (event) {
-                event.preventDefault();
+            form.addEventListener("submit", async function (event) {
+    event.preventDefault();
 
-                if (!form.checkValidity()) {
-                    form.reportValidity();
-                    return;
-                }
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
 
-                const isAppointment = inquiryType.value === "appointment";
+    if (inquiryType.value !== "feedback") {
+        form.reset();
+        status.textContent = "Demonstration completed successfully. No information has been transmitted and no appointment has been scheduled.";
+        status.hidden = false;
+        return;
+    }
 
-                form.reset();
+    const data = new FormData();
+    data.append("subject", "The New Era Hospital - Portfolio Feedback");
+    data.append("message", document.getElementById("contactMessage").value);
 
-                if (isAppointment) {
-                    status.textContent = "Appointment demonstration completed successfully. No information has been transmitted or saved, and no actual appointment has been scheduled.";
-                } else {
-                    status.textContent = "Thank you! Your contact demonstration has been completed successfully. No message or personal information has been transmitted or saved.";
-                }
+    try {
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: data,
+            headers: {
+                "Accept": "application/json"
+            }
+        });
 
-                status.hidden = false;
-            });
+        if (!response.ok) {
+            throw new Error("Submission failed");
+        }
 
+        form.reset();
+        status.textContent = "Thank you! Your portfolio feedback has been sent successfully.";
+    } catch (error) {
+        status.textContent = "Unable to send your feedback. Please try again later.";
+    }
+
+    status.hidden = false;
+});
             form.addEventListener("reset", function () {
                 status.hidden = true;
                 status.textContent = "";
